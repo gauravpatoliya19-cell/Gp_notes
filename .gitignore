@@ -2,6 +2,7 @@
 .gradle/
 build/
 app/build/
+build_outputs/
 
 # Local configuration
 local.properties
