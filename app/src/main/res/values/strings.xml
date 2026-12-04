@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">GP_notes</string>
+    <string name="search_hint">Search notes, tags, content...</string>
+    <string name="empty_notes">No notes found. Tap + to create one!</string>
+    <string name="biometric_prompt_title">Unlock Secure Notes</string>
+    <string name="biometric_prompt_subtitle">Confirm your biometric or passcode</string>
+    <string name="biometric_prompt_cancel">Cancel</string>
+</resources>

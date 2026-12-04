@@ -1,0 +1,21 @@
+# Gradle files
+.gradle/
+build/
+app/build/
+
+# Local configuration
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+.navigation/
+captures/
+*.jks
+*.keystore
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

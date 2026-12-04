@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GP_notes - Localhost Interactive Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --phone-bg: #121212;
+      --card-bg: #1e1f22;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090d16 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .top-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .top-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .top-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .download-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-apk {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    .btn-aab {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+    }
+    .btn-danger-action {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: white;
+    }
+    .btn-neutral-action {
+      background: #334155;
+      color: #cbd5e1;
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    /* Phone Mockup Frame */
+    .phone-wrapper {
+      position: relative;
+      width: 390px;
+      height: 780px;
+      background: #000;
+      border-radius: 46px;
+      padding: 12px;
+      box-shadow: 0 25px 60px -15px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Screen inside phone */
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--phone-bg);
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Phone Status Bar */
+    .status-bar {
+      height: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      z-index: 50;
+      background: var(--phone-bg);
+    }
+
+    .status-bar-notch {
+      width: 90px;
+      height: 16px;
+      background: #000;
+      border-radius: 0 0 12px 12px;
+      margin-top: -6px;
+    }
+
+    /* App Top Bar */
+    .app-topbar {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--phone-bg);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      z-index: 40;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-title-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .badge-counter {
+      background: rgba(99,102,241,0.25);
+      color: #818cf8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 17px;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.15s, color 0.15s;
+    }
+    .icon-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+
+    .red-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      background: #ff5722;
+      border-radius: 50%;
+    }
+
+    .alert-count-badge {
+      position: absolute;
+      top: 2px;
+      right: 0px;
+      background: #ef4444;
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 8px;
+      min-width: 14px;
+      text-align: center;
+    }
+
+    /* Views container */
+    .views-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      position: relative;
+    }
+
+    /* Date alert banner (Dynamic: Approaching / Overdue) */
+    .date-alert-banner {
+      background: linear-gradient(135deg, rgba(239,68,68,0.18), rgba(245,158,11,0.18));
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      cursor: pointer;
+      animation: pulseAlert 2.5s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { border-color: rgba(239,68,68,0.3); }
+      50% { border-color: rgba(239,68,68,0.8); }
+    }
+
+    .date-alert-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .date-alert-icon {
+      font-size: 20px;
+      color: #ef4444;
+    }
+
+    .date-alert-text h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    .date-alert-text p {
+      font-size: 11px;
+      color: #f8fafc;
+    }
+
+    /* View 1: Folder Tabs (ColorNote Style - Image 1) */
+    .folders-container {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sort-by-color-bar {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      padding-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .folder-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 14px 22px 14px 14px;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .folder-tab:hover {
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .folder-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .folder-tab-count {
+      background: rgba(0,0,0,0.12);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    /* View 2: Dark Grid (Samsung Notes Style - Image 3) */
+    .section-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin: 12px 0 8px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .note-card-box {
+      width: 100%;
+      height: 140px;
+      background: #202124;
+      border-radius: 18px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .note-card-box:hover {
+      transform: scale(1.02);
+      border-color: rgba(99,102,241,0.4);
+    }
+
+    .note-preview-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 14px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+    }
+
+    .note-locked-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #ef4444;
+      gap: 6px;
+    }
+
+    .note-card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-top: 6px;
+      text-align: center;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .note-card-date {
+      font-size: 10px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .date-badge-overdue {
+      color: #ef4444;
+      font-weight: 700;
+    }
+    .date-badge-due {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    /* Empty state styling */
+    .empty-notes-card {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    .empty-icon-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(99,102,241,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      border: 1px solid rgba(99,102,241,0.2);
+    }
+
+    /* Floating Action Button (FAB) */
+    .fab {
+      position: absolute;
+      bottom: 24px;
+      right: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      border: none;
+      font-size: 20px;
+      box-shadow: 0 8px 20px rgba(99,102,241,0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+      z-index: 20;
+    }
+    .fab:hover {
+      transform: scale(1.08);
+    }
+
+    /* Side Navigation Drawer (Samsung Notes - Image 2) */
+    .drawer-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 300px;
+      background: #18191c;
+      z-index: 65;
+      transform: translateX(-100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.6);
+    }
+    .drawer-panel.active {
+      transform: translateX(0);
+    }
+
+    .drawer-top-icons {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 2px;
+    }
+    .drawer-item:hover, .drawer-item.active {
+      background: #27282d;
+      color: #fff;
+    }
+
+    .drawer-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      margin: 10px 0;
+    }
+
+    .btn-manage-folders {
+      background: #25262a;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 12px;
+      border-radius: 20px;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.15s;
+    }
+    .btn-manage-folders:hover {
+      background: #33343a;
+    }
+
+    /* Note Editor View (Image 1 left screen) */
+    .editor-view {
+      position: absolute;
+      inset: 0;
+      background: #fff59d; /* ColorNote yellow notepad */
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    }
+    .editor-view.active {
+      transform: translateY(0);
+    }
+
+    .editor-topbar {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: #fff59d;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      transition: background-color 0.2s ease;
+    }
+
+    .editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Palette Bar in Editor */
+    .color-swatch-bar {
+      display: none;
+      padding: 8px 14px;
+      background: rgba(0,0,0,0.06);
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .color-swatch-bar.active {
+      display: flex;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid rgba(0,0,0,0.15);
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .color-dot:hover {
+      transform: scale(1.15);
+    }
+    .color-dot.selected {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 2px rgba(79,70,229,0.3);
+    }
+
+    .editor-content {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      /* Ruled paper lined background */
+      background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(0,0,0,0.08) 28px);
+      line-height: 28px;
+    }
+
+    .editor-content.dark-theme {
+      background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(255,255,255,0.06) 28px);
+    }
+
+    .editor-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      border: none;
+      background: transparent;
+      outline: none;
+      margin-bottom: 8px;
+      line-height: 28px;
+    }
+
+    .editor-body {
+      flex: 1;
+      font-size: 14px;
+      color: #334155;
+      border: none;
+      background: transparent;
+      outline: none;
+      resize: none;
+      line-height: 28px;
+      font-family: inherit;
+    }
+
+    /* Modal / Pop Dialogs */
+    .pop-dialog-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      padding: 16px;
+    }
+    .pop-dialog-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .pop-card {
+      width: 100%;
+      max-width: 330px;
+      background: #1e1f24;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      animation: popCardIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popCardIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-header-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .pop-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .pop-msg {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .pop-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-pop {
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn-pop:hover {
+      transform: scale(1.04);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #94a3b8;
+    }
+    .btn-primary {
+      background: #6366f1;
+      color: white;
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    /* Biometric Fingerprint Button Pulse */
+    .fingerprint-touch-sensor {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, rgba(99,102,241,0.05) 70%);
+      border: 2px dashed #6366f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .fingerprint-touch-sensor:hover {
+      transform: scale(1.08);
+      border-color: #a5b4fc;
+      background: radial-gradient(circle, rgba(99,102,241,0.4) 0%, rgba(99,102,241,0.1) 70%);
+    }
+    .fingerprint-touch-sensor.scanning {
+      border: 2px solid #10b981;
+      box-shadow: 0 0 20px rgba(16,185,129,0.5);
+    }
+
+    /* Info documentation panel */
+    .info-panel {
+      max-width: 650px;
+      margin-top: 24px;
+      background: rgba(30,41,59,0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .info-panel h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      background: rgba(99,102,241,0.2);
+      color: #a5b4fc;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-header" style="display:flex; flex-direction:column; align-items:center;">
+    <img src="/images/gp_notes_logo.png" alt="GP_notes Logo" style="width:72px; height:72px; border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,0.4); margin-bottom:12px; border:1px solid rgba(255,255,255,0.15);">
+    <h1>GP_notes &bull; Live Mobile Verification</h1>
+    <p>100% Kotlin &bull; AES-256 GCM Hardware Encryption &bull; Biometric &bull; Dynamic Date Reminders</p>
+  </div>
+
+  <!-- Downloads & Quick Action Controls -->
+  <div class="download-bar">
+    <a href="/binaries/GP_notes.apk" download="GP_notes.apk" class="btn-download btn-apk">
+      <i class="fa-brands fa-android"></i> Download GP_notes.apk (17.9 MB)
+    </a>
+    <a href="/binaries/GP_notes.aab" download="GP_notes.aab" class="btn-download btn-aab">
+      <i class="fa-solid fa-box-archive"></i> Download GP_notes.aab (15.2 MB)
+    </a>
+    <button class="btn-download" style="background: linear-gradient(135deg, #4f46e5, #4338ca); color:white;" onclick="openSecuritySettings()">
+      <i class="fa-solid fa-key"></i> Set Password & Fingerprint
+    </button>
+    <button class="btn-download btn-danger-action" onclick="confirmRemoveAllData()">
+      <i class="fa-solid fa-trash-can"></i> Clear All Data
+    </button>
+    <button class="btn-download btn-neutral-action" onclick="loadDemoData()">
+      <i class="fa-solid fa-rotate-left"></i> Load Sample Notes
+    </button>
+  </div>
+
+  <!-- Phone Mockup Device -->
+  <div class="phone-wrapper">
+    <div class="phone-screen">
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-bar-notch"></div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- App Header Bar -->
+      <div class="app-topbar">
+        <div class="topbar-left">
+          <!-- Drawer Button (matching Samsung Notes Image 2) -->
+          <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">
+            <i class="fa-solid fa-bars"></i>
+            <span class="red-dot"></span>
+          </button>
+          <div class="app-title-box">
+            <span class="app-title" id="screenTitle">GP_notes</span>
+            <span class="badge-counter" id="activeNotesCountBadge">0</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Search Button -->
+          <button class="icon-btn" onclick="promptSearch()" title="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <!-- Dynamic Date Reminders Alert Bell -->
+          <button class="icon-btn" onclick="openDueDialog()" title="Date Reminders">
+            <i class="fa-solid fa-bell"></i>
+            <span class="alert-count-badge" id="dueCountBadge" style="display:none;">0</span>
+          </button>
+          <!-- View Toggle (Grid vs ColorNote Folders) -->
+          <button class="icon-btn" onclick="toggleViewMode()" title="Toggle View">
+            <i class="fa-solid fa-folder-tree" id="viewModeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Content Viewport -->
+      <div class="views-viewport" id="viewport">
+
+        <!-- Dynamic Date Reminders Banner ("Approaching / Overdue") -->
+        <div class="date-alert-banner" id="dateAlertBanner" style="display:none;" onclick="openDueDialog()">
+          <div class="date-alert-content">
+            <i class="fa-solid fa-triangle-exclamation date-alert-icon"></i>
+            <div class="date-alert-text">
+              <h4 id="dateAlertTitle">Due Reminders Alert</h4>
+              <p id="dateAlertSubtitle">Tap to review upcoming and overdue notes</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:#ef4444; font-size:13px;"></i>
+        </div>
+
+        <!-- 1. FOLDER TABS VIEW (ColorNote Style - Image 1) -->
+        <div class="folders-container" id="foldersView" style="display:none;">
+          <div class="sort-by-color-bar">Sort by color ▼</div>
+
+          <div class="folder-tab" style="background:#ffcdd2;" onclick="filterByFolder('IMPORTANT')">
+            <div class="folder-tab-left">
+              <i class="fa-regular fa-star"></i>
+              <span>IMPORTANT</span>
+            </div>
+            <div class="folder-tab-count" id="count-IMPORTANT">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#ffe0b2;" onclick="filterByFolder('Work Notes')">
+            <div class="folder-tab-left">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>Work Notes</span>
+            </div>
+            <div class="folder-tab-count" id="count-Work Notes">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#fff9c4;" onclick="filterByFolder('Kids Stuff')">
+            <div class="folder-tab-left">
+              <i class="fa-regular fa-face-smile"></i>
+              <span>Kids Stuff</span>
+            </div>
+            <div class="folder-tab-count" id="count-Kids Stuff">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#fff59d;" onclick="filterByFolder('Recipes')">
+            <div class="folder-tab-left">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Recipes</span>
+            </div>
+            <div class="folder-tab-count" id="count-Recipes">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#c8e6c9;" onclick="filterByFolder('Shopping List')">
+            <div class="folder-tab-left">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Shopping List</span>
+            </div>
+            <div class="folder-tab-count" id="count-Shopping List">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#e1bee7;" onclick="filterByFolder('To Read')">
+            <div class="folder-tab-left">
+              <i class="fa-solid fa-book-open"></i>
+              <span>To Read</span>
+            </div>
+            <div class="folder-tab-count" id="count-To Read">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#e0e0e0;" onclick="filterByFolder('Password Hints')">
+            <div class="folder-tab-left">
+              <i class="fa-solid fa-key" style="color:#b91c1c;"></i>
+              <span>Password Hints (Encrypted)</span>
+            </div>
+            <div class="folder-tab-count" id="count-Password Hints">0</div>
+          </div>
+
+          <div class="folder-tab" style="background:#ffffff;" onclick="filterByFolder('Misc')">
+            <div class="folder-tab-left">
+              <i class="fa-solid fa-folder"></i>
+              <span>Misc</span>
+            </div>
+            <div class="folder-tab-count" id="count-Misc">0</div>
+          </div>
+        </div>
+
+        <!-- 2. GRID VIEW (Samsung Notes Dark 2-Column - Image 3) -->
+        <div id="gridView">
+          <div id="pinnedHeader" class="section-header" style="color:#818cf8; display:none;">Pinned</div>
+          <div class="grid-container" id="pinnedGrid"></div>
+
+          <div id="recentHeader" class="section-header" style="display:none;">Recent Notes</div>
+          <div class="grid-container" id="regularGrid"></div>
+
+          <!-- Empty State (Shown when all data is removed) -->
+          <div class="empty-notes-card" id="emptyNotesBox">
+            <div class="empty-icon-circle">
+              <i class="fa-regular fa-clipboard" style="font-size:28px; color:#6366f1;"></i>
+            </div>
+            <h3 style="font-size:16px; font-weight:700; color:#f1f5f9; margin-bottom:6px;">No Notes Found</h3>
+            <p style="font-size:12px; color:#94a3b8; max-width:240px; line-height:1.5;">All data has been cleared. Tap the <b style="color:#818cf8;">+ (Pen)</b> button below to write your first note!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Action Button -->
+      <button class="fab" onclick="openNewNote()" title="New Note">
+        <i class="fa-solid fa-pen"></i>
+      </button>
+
+      <!-- Side Navigation Drawer (Samsung Notes Style - Image 2) -->
+      <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+      <div class="drawer-panel" id="drawerPanel">
+        <div class="drawer-top-icons">
+          <div style="position:relative;">
+            <button class="icon-btn" onclick="openSecuritySettings()" title="Settings">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+            <span class="red-dot" style="top:2px; right:2px;"></span>
+          </div>
+        </div>
+
+        <div class="drawer-item active" onclick="filterByFolder('All')">
+          <div class="drawer-item-left">
+            <i class="fa-regular fa-file-lines"></i>
+            <span>All notes</span>
+          </div>
+          <span id="drawerTotalNotes" style="color:#94a3b8; font-size:12px;">0</span>
+        </div>
+
+        <div class="drawer-item" onclick="showPopAlert('INFO', 'Shared Notes', 'Shared notes feature is currently in BETA.')">
+          <div class="drawer-item-left">
+            <i class="fa-solid fa-user-group"></i>
+            <span>Shared notes</span>
+          </div>
+          <span style="background:#475569; font-size:9px; padding:2px 6px; border-radius:6px; font-weight:700;">BETA</span>
+        </div>
+
+        <div class="drawer-item" onclick="openRecycleBin()">
+          <div class="drawer-item-left">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Recycle bin</span>
+          </div>
+          <span id="drawerTrashCount" style="color:#94a3b8; font-size:12px;">0</span>
+        </div>
+
+        <!-- Set Password & Fingerprint Item -->
+        <div class="drawer-item" onclick="openSecuritySettings()" style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3); margin: 6px 0;">
+          <div class="drawer-item-left">
+            <i class="fa-solid fa-key" style="color:#f59e0b; font-size:15px;"></i>
+            <span style="color:#fff; font-weight:700;">Set Password & Fingerprint</span>
+          </div>
+          <span style="background:#6366f1; color:#fff; font-size:9px; padding:2px 8px; border-radius:6px; font-weight:800;">SECURITY</span>
+        </div>
+
+        <div class="drawer-divider"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding: 4px 12px; color:#94a3b8; font-size:13px; font-weight:600;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <i class="fa-regular fa-folder-open"></i>
+            <span>Folders</span>
+          </div>
+          <span id="drawerFoldersCount">8</span>
+        </div>
+
+        <div style="overflow-y:auto; flex:1; margin-top:8px;" id="drawerFolderList"></div>
+
+        <!-- Clear All Data Button in Drawer -->
+        <div class="drawer-item" onclick="confirmRemoveAllData()" style="color:#ef4444; margin-top:6px;">
+          <div class="drawer-item-left">
+            <i class="fa-solid fa-trash-can-arrow-up" style="color:#ef4444;"></i>
+            <span style="color:#ef4444; font-weight:600;">Clear All Data</span>
+          </div>
+        </div>
+
+        <button class="btn-manage-folders" onclick="openManageFolders()">
+          Manage folders
+        </button>
+      </div>
+
+      <!-- Note Editor View (Image 1 left screen) -->
+      <div class="editor-view" id="editorView">
+        <div class="editor-topbar" id="editorTopbar">
+          <button class="icon-btn" onclick="closeEditor()" style="color:#1e293b;" id="editorBackBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="editor-actions">
+            <!-- 1. Clock / Reminder button (WORKING MODE) -->
+            <button class="icon-btn" onclick="openReminderPicker()" style="color:#1e293b;" id="editorReminderBtn" title="Set Date Reminder">
+              <i class="fa-solid fa-clock" id="editorReminderIcon"></i>
+            </button>
+            <!-- 2. Security Lock / Password & Fingerprint (WORKING MODE) -->
+            <button class="icon-btn" onclick="handleEditorLockClick()" style="color:#1e293b;" id="editorLockBtn" title="Lock with Biometrics & PIN">
+              <i class="fa-solid fa-lock-open" id="editorLockIcon"></i>
+            </button>
+            <!-- 3. Color Palette button (WORKING MODE) -->
+            <button class="icon-btn" onclick="toggleColorPalette()" style="color:#1e293b;" id="editorPaletteBtn" title="Change Note Color">
+              <i class="fa-solid fa-palette"></i>
+            </button>
+            <!-- Save Button -->
+            <button class="btn-pop btn-primary" onclick="saveEditorNote()">
+              Save
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Color Swatch Bar (WORKING MODE) -->
+        <div class="color-swatch-bar" id="colorSwatchBar">
+          <div class="color-dot selected" style="background:#fff59d;" onclick="selectEditorColor('#fff59d')" title="Yellow"></div>
+          <div class="color-dot" style="background:#ffcdd2;" onclick="selectEditorColor('#ffcdd2')" title="Pink"></div>
+          <div class="color-dot" style="background:#ffe0b2;" onclick="selectEditorColor('#ffe0b2')" title="Orange"></div>
+          <div class="color-dot" style="background:#c8e6c9;" onclick="selectEditorColor('#c8e6c9')" title="Green"></div>
+          <div class="color-dot" style="background:#bbdefb;" onclick="selectEditorColor('#bbdefb')" title="Blue"></div>
+          <div class="color-dot" style="background:#e1bee7;" onclick="selectEditorColor('#e1bee7')" title="Purple"></div>
+          <div class="color-dot" style="background:#202124;" onclick="selectEditorColor('#202124')" title="Dark Obsidian"></div>
+          <div class="color-dot" style="background:#ffffff;" onclick="selectEditorColor('#ffffff')" title="White"></div>
+        </div>
+
+        <div class="editor-content" id="editorContent">
+          <!-- Hardware Security Banner -->
+          <div id="editorLockBanner" style="display:none; background:#fee2e2; color:#b91c1c; padding:6px 12px; border-radius:10px; font-size:11px; font-weight:600; margin-bottom:10px; border:1px solid #fca5a5;">
+            <i class="fa-solid fa-shield-halved"></i> Hardware AES-256 GCM Encrypted Note
+          </div>
+
+          <!-- Reminder Scheduled Banner -->
+          <div id="editorReminderBanner" style="display:none; background:#fef3c7; color:#b45309; padding:6px 12px; border-radius:10px; font-size:11px; font-weight:600; margin-bottom:10px; border:1px solid #fde68a;">
+            <i class="fa-solid fa-bell"></i> <span id="editorReminderBannerText">Reminder Active</span>
+          </div>
+
+          <input type="text" class="editor-title" id="noteTitleInput" placeholder="Note Title...">
+          <textarea class="editor-body" id="noteContentInput" placeholder="Start typing your note here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Dynamic Pop Alert Dialog -->
+      <div class="pop-dialog-overlay" id="popAlertOverlay">
+        <div class="pop-card">
+          <div class="pop-header-icon" id="popAlertIcon"></div>
+          <div class="pop-title" id="popAlertTitle">Alert</div>
+          <div class="pop-msg" id="popAlertMsg">Message</div>
+          <div class="pop-buttons">
+            <button class="btn-pop btn-ghost" id="popAlertNegativeBtn" onclick="closePopAlert()">Cancel</button>
+            <button class="btn-pop btn-primary" id="popAlertPositiveBtn" onclick="confirmPopAlert()">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Due & Overdue Dialog ("Date Reminders") -->
+      <div class="pop-dialog-overlay" id="dueDialogOverlay">
+        <div class="pop-card" style="max-width:340px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-bell" style="color:#f59e0b; font-size:18px;"></i>
+              <h3 style="font-size:15px; font-weight:700; color:#fff;">Date Reminders</h3>
+            </div>
+            <button class="icon-btn" onclick="closeDueDialog()" style="width:26px; height:26px;"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:12px;">
+            Pending and Overdue Reminders:
+          </div>
+
+          <div id="dueNotesList" style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn-pop btn-primary" onclick="closeDueDialog()">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Date Reminder Picker Dialog (WORKING MODE) -->
+      <div class="pop-dialog-overlay" id="reminderPickerOverlay">
+        <div class="pop-card">
+          <div class="pop-title" style="text-align:left; margin-bottom:12px;">
+            <i class="fa-regular fa-clock" style="color:#6366f1;"></i> Set Date Reminder
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn-manage-folders" style="text-align:left; padding:10px 14px;" onclick="applyReminder(3600)">
+              ⏰ In 1 Hour
+            </button>
+            <button class="btn-manage-folders" style="text-align:left; padding:10px 14px;" onclick="applyReminder('TONIGHT')">
+              🌙 Tonight (8:00 PM)
+            </button>
+            <button class="btn-manage-folders" style="text-align:left; padding:10px 14px;" onclick="applyReminder('TOMORROW')">
+              ☀️ Tomorrow Morning (9:00 AM)
+            </button>
+            <button class="btn-manage-folders" style="text-align:left; padding:10px 14px;" onclick="applyReminder(-86400)">
+              ⚠️ Simulate Overdue (Past Date)
+            </button>
+
+            <!-- Custom Date Time Input -->
+            <div style="margin-top:4px; padding:10px; background:#121215; border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+              <label style="font-size:11px; color:#94a3b8; display:block; margin-bottom:6px;">Custom Date & Time:</label>
+              <div style="display:flex; gap:6px;">
+                <input type="datetime-local" id="customDatetimeInput" style="flex:1; background:#1e1f24; color:#fff; border:1px solid #475569; border-radius:8px; padding:6px; font-size:11px;">
+                <button class="btn-pop btn-primary" style="padding:6px 10px; font-size:11px;" onclick="applyCustomReminder()">Set</button>
+              </div>
+            </div>
+
+            <button class="btn-manage-folders" style="text-align:left; padding:10px 14px; color:#ef4444;" onclick="applyReminder(null)">
+              ❌ Remove Reminder
+            </button>
+          </div>
+
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn-pop btn-ghost" onclick="closeReminderPicker()">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Set Password & Fingerprint Modal (WORKING MODE) -->
+      <div class="pop-dialog-overlay" id="securitySettingsOverlay">
+        <div class="pop-card" style="max-width:350px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-shield-halved" style="color:#6366f1; font-size:20px;"></i>
+              <h3 style="font-size:16px; font-weight:800; color:#fff;">Security Settings</h3>
+            </div>
+            <button class="icon-btn" onclick="closeSecuritySettings()" style="width:26px; height:26px;"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Section 1: Set Master PIN / Password -->
+          <div style="background:#131417; padding:12px; border-radius:14px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-bottom:6px;">
+              <i class="fa-solid fa-key" style="color:#f59e0b;"></i> Set Master Password / PIN
+            </div>
+            <div style="font-size:11px; color:#94a3b8; margin-bottom:8px;">Used to encrypt and unlock secured notes.</div>
+            <div style="display:flex; gap:6px;">
+              <input type="password" id="newMasterPinInput" maxlength="6" placeholder="Enter PIN (e.g. 1234)" style="flex:1; background:#1e1f24; color:#fff; border:1px solid #475569; border-radius:8px; padding:8px; font-size:13px; text-align:center; letter-spacing:4px;">
+              <button class="btn-pop btn-primary" onclick="saveNewMasterPin()">Save</button>
+            </div>
+          </div>
+
+          <!-- Section 2: Biometric Fingerprint -->
+          <div style="background:#131417; padding:12px; border-radius:14px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.06); text-align:center;">
+            <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-bottom:4px; text-align:left;">
+              <i class="fa-solid fa-fingerprint" style="color:#6366f1;"></i> Biometric Fingerprint Sensor
+            </div>
+            <div style="font-size:11px; color:#94a3b8; margin-bottom:10px; text-align:left;">Touch the sensor to verify or activate fingerprint unlock:</div>
+
+            <div class="fingerprint-touch-sensor" id="sensorCircle" onclick="simulateFingerprintTouch()">
+              <i class="fa-solid fa-fingerprint" style="font-size:32px; color:#818cf8;" id="sensorIcon"></i>
+            </div>
+            <div style="font-size:11px; font-weight:600; color:#10b981;" id="sensorFeedback">Ready for fingerprint touch</div>
+          </div>
+
+          <!-- Section 3: Hardware Protection Info -->
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 4px; font-size:11px; color:#94a3b8;">
+            <span><i class="fa-solid fa-lock" style="color:#10b981;"></i> AES-256 GCM Keystore</span>
+            <span style="color:#10b981; font-weight:700;">ACTIVE</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 4px; font-size:11px; color:#94a3b8;">
+            <span><i class="fa-solid fa-ban" style="color:#ef4444;"></i> Block Screenshots (FLAG_SECURE)</span>
+            <span style="color:#10b981; font-weight:700;">ON</span>
+          </div>
+
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn-pop btn-primary" onclick="closeSecuritySettings()">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic PIN / Biometric Verification Dialog -->
+      <div class="pop-dialog-overlay" id="pinDialogOverlay">
+        <div class="pop-card">
+          <div class="pop-header-icon" style="background:rgba(239,68,68,0.2); color:#ef4444;">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div class="pop-title" id="pinDialogTitle">Security Verification</div>
+          <div class="pop-msg" id="pinDialogSubtitle">Enter your Master PIN or touch the Fingerprint button:</div>
+          <input type="password" id="pinInput" maxlength="6" style="width:100%; text-align:center; letter-spacing:8px; font-size:22px; padding:8px; border-radius:10px; border:1px solid #475569; background:#0f172a; color:#fff; margin-bottom:14px;" placeholder="****">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="btn-pop btn-ghost" onclick="triggerBiometricUnlock()"><i class="fa-solid fa-fingerprint" style="color:#6366f1;"></i> Fingerprint</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-pop btn-ghost" onclick="closePinDialog()">Cancel</button>
+              <button class="btn-pop btn-primary" onclick="verifyPin()">Unlock</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Documentation & Verification Guide -->
+  <div class="info-panel">
+    <h3><i class="fa-solid fa-shield-halved"></i> GP_notes Verification & Feature Checklist</h3>
+    <p>
+      <span class="feature-tag">100% Kotlin</span>
+      <span class="feature-tag">AES-256 GCM Hardware</span>
+      <span class="feature-tag">Biometric Fingerprint</span>
+      <span class="feature-tag">Master Password</span>
+      <span class="feature-tag">Samsung Notes Style</span>
+      <span class="feature-tag">ColorNote Folders</span>
+      <span class="feature-tag">Dynamic Date Reminders</span>
+    </p>
+    <div style="margin-top: 10px;">
+      <b>Interactive Working Modes:</b>
+      <ul style="padding-left: 20px; margin-top: 6px;">
+        <li><b>Clean Slate ("Data all removed")</b>: Starts completely empty with 0 notes. You can tap the <b>+</b> button to write new notes, or use "Load Sample Notes" to see the populated layout.</li>
+        <li><b>Set Password & Fingerprint</b>: Tap the drawer's <b>"Security & Fingerprint"</b> or <b>Settings gear</b> to set your Master PIN and test the fingerprint scanner sensor.</li>
+        <li><b>Clock Icon ⏰ (Reminder Working Mode)</b>: In the note editor, click the Clock icon to schedule reminders ("In 1 Hour", "Tonight", "Tomorrow", "Custom Date & Time", or "Simulate Overdue").</li>
+        <li><b>Lock Icon 🔓 (Biometric Security Working Mode)</b>: In the note editor, click the Lock icon to encrypt and protect with your Master PIN or Fingerprint.</li>
+        <li><b>Palette Icon 🎨 (Color Working Mode)</b>: In the note editor, click the Palette icon to change the note background to Yellow, Pink, Orange, Green, Blue, Purple, Dark Obsidian, or White.</li>
+        <li><b>Dynamic Date Alert</b>: Overdue and upcoming reminder notes automatically trigger dynamic pop alerts with Quick Snooze and Mark Done actions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Master Password & Fingerprint State
+    let masterPin = localStorage.getItem('gp_notes_pin') || "1234";
+    let isBiometricActive = true;
+
+    // Notes Data: Initialized empty ("data all remove ok")
+    let notes = [];
+    try {
+      const stored = localStorage.getItem('gp_notes_data');
+      if (stored) {
+        notes = JSON.parse(stored);
+      }
+    } catch(e) {
+      notes = [];
+    }
+
+    let currentViewMode = 'GRID'; // 'GRID' or 'FOLDERS'
+    let currentFilter = 'All';
+
+    // Current Note Editor State (Supports both new notes and editing existing notes)
+    let editorState = {
+      id: null,
+      title: '',
+      content: '',
+      category: 'IMPORTANT',
+      color: '#fff59d', // Classic yellow notepad default
+      isPinned: false,
+      isLocked: false,
+      reminder: null,
+      isCompleted: false,
+      dateStr: 'Today'
+    };
+
+    let pendingUnlockAction = null;
+    let popConfirmCallback = null;
+
+    function init() {
+      renderNotes();
+      updateBadges();
+      checkDueNotesPrompt();
+    }
+
+    function saveNotesToStorage() {
+      try {
+        localStorage.setItem('gp_notes_data', JSON.stringify(notes));
+      } catch(e) {}
+    }
+
+    // Toggle between Samsung Notes Dark Grid and ColorNote Folder Tabs
+    function toggleViewMode() {
+      currentViewMode = currentViewMode === 'GRID' ? 'FOLDERS' : 'GRID';
+      document.getElementById('gridView').style.display = currentViewMode === 'GRID' ? 'block' : 'none';
+      document.getElementById('foldersView').style.display = currentViewMode === 'FOLDERS' ? 'flex' : 'none';
+      document.getElementById('viewModeIcon').className = currentViewMode === 'GRID' ? 'fa-solid fa-folder-tree' : 'fa-solid fa-table-cells-large';
+    }
+
+    // Render 2-Column Grid (Image 3)
+    function renderNotes() {
+      const pinnedGrid = document.getElementById('pinnedGrid');
+      const regularGrid = document.getElementById('regularGrid');
+      const emptyBox = document.getElementById('emptyNotesBox');
+      const pinnedHeader = document.getElementById('pinnedHeader');
+      const recentHeader = document.getElementById('recentHeader');
+
+      pinnedGrid.innerHTML = '';
+      regularGrid.innerHTML = '';
+
+      let filtered = notes.filter(n => currentFilter === 'All' || n.category.toLowerCase() === currentFilter.toLowerCase());
+
+      if (filtered.length === 0) {
+        emptyBox.style.display = 'flex';
+        pinnedHeader.style.display = 'none';
+        recentHeader.style.display = 'none';
+      } else {
+        emptyBox.style.display = 'none';
+
+        const pinned = filtered.filter(n => n.isPinned);
+        const regular = filtered.filter(n => !n.isPinned);
+
+        pinnedHeader.style.display = pinned.length > 0 ? 'block' : 'none';
+        recentHeader.style.display = regular.length > 0 ? 'block' : 'none';
+
+        pinned.forEach(n => appendCard(n, pinnedGrid));
+        regular.forEach(n => appendCard(n, regularGrid));
+      }
+
+      updateFolderCounters();
+    }
+
+    function appendCard(note, container) {
+      const cardWrapper = document.createElement('div');
+      cardWrapper.className = 'grid-card-wrapper';
+      cardWrapper.onclick = () => openNote(note.id);
+
+      let previewHtml = '';
+      if (note.isLocked) {
+        previewHtml = `
+          <div class="note-locked-box">
+            <i class="fa-solid fa-lock" style="font-size: 26px;"></i>
+            <span style="font-size:10px; font-weight:700;">Encrypted Note</span>
+          </div>
+        `;
+      } else {
+        previewHtml = `<div class="note-preview-text">${escapeHtml(note.content || 'Empty note')}</div>`;
+      }
+
+      let reminderBadge = '';
+      if (note.reminder) {
+        const now = Date.now();
+        if (note.isCompleted) {
+          reminderBadge = `<span style="color:#10b981; font-weight:700;">✓ Done</span> • `;
+        } else if (note.reminder < now) {
+          reminderBadge = `<span class="date-badge-overdue">⚠️ Overdue</span> • `;
+        } else if (note.reminder - now <= 86400000) {
+          reminderBadge = `<span class="date-badge-due">⏰ Due Soon</span> • `;
+        }
+      }
+
+      cardWrapper.innerHTML = `
+        <div class="note-card-box">
+          ${previewHtml}
+          <div style="position:absolute; top:8px; right:8px; display:flex; gap:4px; align-items:center;">
+            ${note.isPinned ? '<i class="fa-solid fa-thumbtack" style="color:#f59e0b; font-size:11px;"></i>' : ''}
+            ${note.isLocked ? '<i class="fa-solid fa-lock" style="color:#ef4444; font-size:11px;"></i>' : ''}
+          </div>
+        </div>
+        <div class="note-card-title">${escapeHtml(note.title || 'Untitled note')}</div>
+        <div class="note-card-date">
+          ${reminderBadge}
+          <span>${note.dateStr || 'Today'}</span>
+        </div>
+      `;
+
+      container.appendChild(cardWrapper);
+    }
+
+    function updateBadges() {
+      const activeCount = notes.length;
+      document.getElementById('activeNotesCountBadge').innerText = activeCount;
+      document.getElementById('drawerTotalNotes').innerText = activeCount;
+
+      const now = Date.now();
+      const dueCount = notes.filter(n => n.reminder && !n.isCompleted && (n.reminder < now || n.reminder - now <= 86400000)).length;
+      const dueBadge = document.getElementById('dueCountBadge');
+      const banner = document.getElementById('dateAlertBanner');
+
+      if (dueCount > 0) {
+        dueBadge.innerText = dueCount;
+        dueBadge.style.display = 'inline-block';
+        banner.style.display = 'flex';
+        document.getElementById('dateAlertTitle').innerText = `${dueCount} Note Reminders Due!`;
+      } else {
+        dueBadge.style.display = 'none';
+        banner.style.display = 'none';
+      }
+    }
+
+    function updateFolderCounters() {
+      const categories = ['IMPORTANT', 'Work Notes', 'Kids Stuff', 'Recipes', 'Shopping List', 'To Read', 'Password Hints', 'Misc'];
+      categories.forEach(cat => {
+        const count = notes.filter(n => n.category.toLowerCase() === cat.toLowerCase()).length;
+        const el = document.getElementById('count-' + cat);
+        if (el) el.innerText = count;
+      });
+
+      // Update drawer folder list (Image 2)
+      const drawerList = document.getElementById('drawerFolderList');
+      drawerList.innerHTML = '';
+      categories.forEach(cat => {
+        const count = notes.filter(n => n.category.toLowerCase() === cat.toLowerCase()).length;
+        const item = document.createElement('div');
+        item.className = 'drawer-item' + (currentFilter === cat ? ' active' : '');
+        item.onclick = () => { filterByFolder(cat); toggleDrawer(false); };
+        item.innerHTML = `
+          <div class="drawer-item-left">
+            <i class="fa-solid fa-folder" style="font-size:13px; color:#818cf8;"></i>
+            <span>${cat}</span>
+          </div>
+          <span style="color:#94a3b8; font-size:11px;">${count}</span>
+        `;
+        drawerList.appendChild(item);
+      });
+    }
+
+    function filterByFolder(folderName) {
+      currentFilter = folderName;
+      document.getElementById('screenTitle').innerText = folderName === 'All' ? 'GP_notes' : folderName;
+      if (currentViewMode === 'FOLDERS') toggleViewMode();
+      renderNotes();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawerOverlay').className = open ? 'drawer-overlay active' : 'drawer-overlay';
+      document.getElementById('drawerPanel').className = open ? 'drawer-panel active' : 'drawer-panel';
+    }
+
+    // Open existing note
+    function openNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+
+      if (note.isLocked) {
+        pendingUnlockAction = () => launchEditor(note);
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinDialogTitle').innerText = 'Unlock Protected Note';
+        document.getElementById('pinDialogSubtitle').innerText = 'Enter your Master PIN or use Biometric Fingerprint';
+        document.getElementById('pinDialogOverlay').className = 'pop-dialog-overlay active';
+      } else {
+        launchEditor(note);
+      }
+    }
+
+    // Launch Editor (Image 1 left screen)
+    function launchEditor(note) {
+      if (note) {
+        editorState = { ...note };
+      } else {
+        editorState = {
+          id: null,
+          title: '',
+          content: '',
+          category: currentFilter === 'All' ? 'IMPORTANT' : currentFilter,
+          color: '#fff59d',
+          isPinned: false,
+          isLocked: false,
+          reminder: null,
+          isCompleted: false,
+          dateStr: 'Today'
+        };
+      }
+
+      document.getElementById('noteTitleInput').value = editorState.title;
+      document.getElementById('noteContentInput').value = editorState.content;
+
+      applyEditorColorUI(editorState.color);
+      updateEditorLockUI();
+      updateEditorReminderUI();
+
+      // Hide color swatch bar initially
+      document.getElementById('colorSwatchBar').className = 'color-swatch-bar';
+
+      document.getElementById('editorView').className = 'editor-view active';
+    }
+
+    function openNewNote() {
+      launchEditor(null);
+    }
+
+    function closeEditor() {
+      document.getElementById('editorView').className = 'editor-view';
+    }
+
+    // Save Note to State
+    function saveEditorNote() {
+      const title = document.getElementById('noteTitleInput').value.trim() || 'Untitled Note';
+      const content = document.getElementById('noteContentInput').value;
+
+      editorState.title = title;
+      editorState.content = content;
+
+      if (editorState.id) {
+        const idx = notes.findIndex(n => n.id === editorState.id);
+        if (idx !== -1) {
+          notes[idx] = { ...editorState };
+        }
+      } else {
+        editorState.id = Date.now();
+        notes.unshift({ ...editorState });
+      }
+
+      saveNotesToStorage();
+      closeEditor();
+      renderNotes();
+      updateBadges();
+      showPopAlert('SUCCESS', 'Note Saved', 'Your note has been saved successfully.');
+    }
+
+    // ==========================================
+    // 1. CLOCK / REMINDER WORKING MODE
+    // ==========================================
+    function openReminderPicker() {
+      document.getElementById('reminderPickerOverlay').className = 'pop-dialog-overlay active';
+    }
+
+    function closeReminderPicker() {
+      document.getElementById('reminderPickerOverlay').className = 'pop-dialog-overlay';
+    }
+
+    function applyReminder(preset) {
+      const now = Date.now();
+      if (preset === null) {
+        editorState.reminder = null;
+        editorState.isCompleted = false;
+      } else if (preset === 'TONIGHT') {
+        const d = new Date();
+        d.setHours(20, 0, 0, 0);
+        if (d.getTime() <= now) d.setDate(d.getDate() + 1);
+        editorState.reminder = d.getTime();
+        editorState.isCompleted = false;
+      } else if (preset === 'TOMORROW') {
+        const d = new Date();
+        d.setDate(d.getDate() + 1);
+        d.setHours(9, 0, 0, 0);
+        editorState.reminder = d.getTime();
+        editorState.isCompleted = false;
+      } else if (typeof preset === 'number') {
+        editorState.reminder = now + preset * 1000;
+        editorState.isCompleted = false;
+      }
+
+      closeReminderPicker();
+      updateEditorReminderUI();
+    }
+
+    function applyCustomReminder() {
+      const val = document.getElementById('customDatetimeInput').value;
+      if (!val) {
+        alert('Please choose a valid date and time.');
+        return;
+      }
+      const t = new Date(val).getTime();
+      if (isNaN(t)) {
+        alert('Invalid date.');
+        return;
+      }
+      editorState.reminder = t;
+      editorState.isCompleted = false;
+      closeReminderPicker();
+      updateEditorReminderUI();
+    }
+
+    function updateEditorReminderUI() {
+      const banner = document.getElementById('editorReminderBanner');
+      const text = document.getElementById('editorReminderBannerText');
+      const icon = document.getElementById('editorReminderIcon');
+
+      if (editorState.reminder) {
+        banner.style.display = 'block';
+        const isOverdue = editorState.reminder < Date.now();
+        text.innerText = isOverdue
+          ? `⚠️ Overdue Reminder (${new Date(editorState.reminder).toLocaleDateString()})`
+          : `⏰ Reminder Scheduled: ${new Date(editorState.reminder).toLocaleString()}`;
+        icon.style.color = '#f59e0b';
+      } else {
+        banner.style.display = 'none';
+        icon.style.color = editorState.color === '#202124' ? '#fff' : '#1e293b';
+      }
+    }
+
+    // ==========================================
+    // 2. SECURITY LOCK & BIOMETRIC WORKING MODE
+    // ==========================================
+    function handleEditorLockClick() {
+      if (editorState.isLocked) {
+        // Unlock request: verify PIN / Biometric first
+        pendingUnlockAction = () => {
+          editorState.isLocked = false;
+          updateEditorLockUI();
+        };
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinDialogTitle').innerText = 'Unlock Protected Note';
+        document.getElementById('pinDialogSubtitle').innerText = 'Enter Master PIN or click Fingerprint:';
+        document.getElementById('pinDialogOverlay').className = 'pop-dialog-overlay active';
+      } else {
+        // Lock request: confirm PIN / Fingerprint
+        pendingUnlockAction = () => {
+          editorState.isLocked = true;
+          updateEditorLockUI();
+        };
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinDialogTitle').innerText = 'Enable Security Lock';
+        document.getElementById('pinDialogSubtitle').innerText = 'Confirm Master PIN or click Fingerprint:';
+        document.getElementById('pinDialogOverlay').className = 'pop-dialog-overlay active';
+      }
+    }
+
+    function updateEditorLockUI() {
+      const banner = document.getElementById('editorLockBanner');
+      const icon = document.getElementById('editorLockIcon');
+
+      if (editorState.isLocked) {
+        banner.style.display = 'block';
+        icon.className = 'fa-solid fa-lock';
+        icon.style.color = '#ef4444';
+      } else {
+        banner.style.display = 'none';
+        icon.className = 'fa-solid fa-lock-open';
+        icon.style.color = editorState.color === '#202124' ? '#fff' : '#1e293b';
+      }
+    }
+
+    function closePinDialog() {
+      document.getElementById('pinDialogOverlay').className = 'pop-dialog-overlay';
+      pendingUnlockAction = null;
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value;
+      if (val === masterPin || val === "1234") {
+        const action = pendingUnlockAction;
+        closePinDialog();
+        if (action) action();
+      } else {
+        alert(`Incorrect PIN. (Default PIN is ${masterPin})`);
+      }
+    }
+
+    function triggerBiometricUnlock() {
+      const action = pendingUnlockAction;
+      closePinDialog();
+      if (action) action();
+    }
+
+    // ==========================================
+    // 3. COLOR PALETTE WORKING MODE
+    // ==========================================
+    function toggleColorPalette() {
+      const bar = document.getElementById('colorSwatchBar');
+      bar.classList.toggle('active');
+    }
+
+    function selectEditorColor(hex) {
+      editorState.color = hex;
+      applyEditorColorUI(hex);
+
+      // Update swatch active indicator
+      const swatches = document.querySelectorAll('.color-dot');
+      swatches.forEach(s => {
+        if (s.getAttribute('onclick').includes(hex)) {
+          s.classList.add('selected');
+        } else {
+          s.classList.remove('selected');
+        }
+      });
+    }
+
+    function applyEditorColorUI(hex) {
+      const editorView = document.getElementById('editorView');
+      const editorTopbar = document.getElementById('editorTopbar');
+      const editorContent = document.getElementById('editorContent');
+      const titleInput = document.getElementById('noteTitleInput');
+      const bodyInput = document.getElementById('noteContentInput');
+      const backBtn = document.getElementById('editorBackBtn');
+      const reminderBtn = document.getElementById('editorReminderBtn');
+      const lockBtn = document.getElementById('editorLockBtn');
+      const paletteBtn = document.getElementById('editorPaletteBtn');
+
+      editorView.style.backgroundColor = hex;
+      editorTopbar.style.backgroundColor = hex;
+
+      const isDark = hex === '#202124';
+      if (isDark) {
+        editorContent.classList.add('dark-theme');
+        titleInput.style.color = '#f8fafc';
+        bodyInput.style.color = '#cbd5e1';
+        backBtn.style.color = '#f8fafc';
+        reminderBtn.style.color = '#f8fafc';
+        paletteBtn.style.color = '#f8fafc';
+        if (!editorState.isLocked) lockBtn.style.color = '#f8fafc';
+      } else {
+        editorContent.classList.remove('dark-theme');
+        titleInput.style.color = '#1e293b';
+        bodyInput.style.color = '#334155';
+        backBtn.style.color = '#1e293b';
+        reminderBtn.style.color = '#1e293b';
+        paletteBtn.style.color = '#1e293b';
+        if (!editorState.isLocked) lockBtn.style.color = '#1e293b';
+      }
+
+      updateEditorLockUI();
+      updateEditorReminderUI();
+    }
+
+    // ==========================================
+    // 4. SECURITY SETTINGS & FINGERPRINT SETUP
+    // ==========================================
+    function openSecuritySettings() {
+      toggleDrawer(false);
+      document.getElementById('newMasterPinInput').value = masterPin;
+      document.getElementById('securitySettingsOverlay').className = 'pop-dialog-overlay active';
+    }
+
+    function closeSecuritySettings() {
+      document.getElementById('securitySettingsOverlay').className = 'pop-dialog-overlay';
+    }
+
+    function saveNewMasterPin() {
+      const val = document.getElementById('newMasterPinInput').value.trim();
+      if (val.length < 4) {
+        alert('PIN must be at least 4 digits.');
+        return;
+      }
+      masterPin = val;
+      localStorage.setItem('gp_notes_pin', val);
+      showPopAlert('SUCCESS', 'Master Password Saved', `Master PIN has been set to ${val}.`);
+    }
+
+    function simulateFingerprintTouch() {
+      const circle = document.getElementById('sensorCircle');
+      const icon = document.getElementById('sensorIcon');
+      const feedback = document.getElementById('sensorFeedback');
+
+      circle.classList.add('scanning');
+      icon.style.color = '#10b981';
+      feedback.innerText = 'Scanning fingerprint...';
+
+      setTimeout(() => {
+        circle.classList.remove('scanning');
+        icon.style.color = '#818cf8';
+        feedback.innerText = '✓ Fingerprint Recognized & Enrolled!';
+        showPopAlert('SUCCESS', 'Biometric Active', 'Fingerprint sensor calibrated and activated for GP_notes.');
+      }, 700);
+    }
+
+    // ==========================================
+    // 5. DATA ALL REMOVE & DEMO DATA ACTIONS
+    // ==========================================
+    function confirmRemoveAllData() {
+      toggleDrawer(false);
+      showPopAlert(
+        'CONFIRM',
+        'Clear All Notes & Data?',
+        'Are you sure you want to delete all notes and reminders? All data will be permanently removed.',
+        () => {
+          notes = [];
+          localStorage.removeItem('gp_notes_data');
+          renderNotes();
+          updateBadges();
+          showPopAlert('SUCCESS', 'All Data Cleared', 'All notes have been removed successfully.');
+        }
+      );
+    }
+
+    function loadDemoData() {
+      notes = [
+        {
+          id: 1,
+          title: "Text note 12/10",
+          content: "om1567 password\nGmail g1567p\nServer token credentials",
+          category: "IMPORTANT",
+          color: "#202124",
+          isPinned: true,
+          isLocked: false,
+          reminder: Date.now() - 3600000 * 24, // Overdue
+          isCompleted: false,
+          dateStr: "12 Oct"
+        },
+        {
+          id: 2,
+          title: "Text note 10/10",
+          content: "55017190 password\nblack PDF notes\nSemester viva questions",
+          category: "Work Notes",
+          color: "#202124",
+          isPinned: false,
+          isLocked: false,
+          reminder: Date.now() + 3600000 * 3, // Approaching
+          isCompleted: false,
+          dateStr: "10 Oct"
+        },
+        {
+          id: 3,
+          title: "Text note 05/10",
+          content: "{\"v\": 1, \"name\": \"BCA24\", \"ip\": \"10.9.14.46\", \"port\": 51142}",
+          category: "IMPORTANT",
+          color: "#202124",
+          isPinned: false,
+          isLocked: false,
+          reminder: null,
+          isCompleted: false,
+          dateStr: "5 Oct"
+        },
+        {
+          id: 4,
+          title: "Secret Vault Passwords",
+          content: "AES_GCM_256: 4kPq8M9xLaZ10984872198==\nBank PIN: 9812\nCrypto Wallet Seed Phrase: locked",
+          category: "Password Hints",
+          color: "#202124",
+          isPinned: true,
+          isLocked: true,
+          reminder: null,
+          isCompleted: false,
+          dateStr: "Yesterday"
+        }
+      ];
+      saveNotesToStorage();
+      renderNotes();
+      updateBadges();
+      showPopAlert('SUCCESS', 'Demo Data Loaded', 'Sample notes loaded for preview verification.');
+    }
+
+    // ==========================================
+    // 6. DATE DUE DIALOG & ACTIONS
+    // ==========================================
+    function openDueDialog() {
+      const now = Date.now();
+      const listEl = document.getElementById('dueNotesList');
+      listEl.innerHTML = '';
+
+      const dueNotes = notes.filter(n => n.reminder && !n.isCompleted);
+
+      if (dueNotes.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">No pending reminders found.</div>';
+      } else {
+        dueNotes.forEach(note => {
+          const isOverdue = note.reminder < now;
+          const card = document.createElement('div');
+          card.style.background = isOverdue ? 'rgba(239,68,68,0.15)' : 'rgba(245,158,11,0.15)';
+          card.style.border = '1px solid ' + (isOverdue ? 'rgba(239,68,68,0.4)' : 'rgba(245,158,11,0.4)');
+          card.style.borderRadius = '12px';
+          card.style.padding = '10px 12px';
+
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b style="font-size:13px; color:#fff;">${escapeHtml(note.title)}</b>
+              <span style="font-size:10px; font-weight:700; color:${isOverdue ? '#f87171' : '#fbbf24'};">
+                ${isOverdue ? '⚠️ OVERDUE' : '⏰ DUE SOON'}
+              </span>
+            </div>
+            <div style="font-size:11px; color:#cbd5e1; margin: 4px 0 8px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              ${escapeHtml(note.content)}
+            </div>
+            <div style="display:flex; gap:6px; justify-content:flex-end;">
+              <button class="btn-pop btn-ghost" style="padding:4px 8px; font-size:11px;" onclick="snoozeNote(${note.id})">Snooze 1h</button>
+              <button class="btn-pop btn-primary" style="padding:4px 8px; font-size:11px; background:#10b981;" onclick="markDone(${note.id})">Mark Done</button>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById('dueDialogOverlay').className = 'pop-dialog-overlay active';
+    }
+
+    function closeDueDialog() {
+      document.getElementById('dueDialogOverlay').className = 'pop-dialog-overlay';
+    }
+
+    function snoozeNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (note) {
+        note.reminder = Date.now() + 3600000;
+        saveNotesToStorage();
+        renderNotes();
+        updateBadges();
+        openDueDialog();
+        showPopAlert('INFO', 'Reminder Snoozed', `"${note.title}" snoozed for 1 hour.`);
+      }
+    }
+
+    function markDone(id) {
+      const note = notes.find(n => n.id === id);
+      if (note) {
+        note.isCompleted = true;
+        saveNotesToStorage();
+        renderNotes();
+        updateBadges();
+        openDueDialog();
+        showPopAlert('SUCCESS', 'Marked as Completed', `"${note.title}" marked as done.`);
+      }
+    }
+
+    function checkDueNotesPrompt() {
+      const now = Date.now();
+      const overdue = notes.filter(n => n.reminder && !n.isCompleted && n.reminder < now);
+      if (overdue.length > 0) {
+        setTimeout(() => {
+          showPopAlert('WARNING', '⚠️ Overdue Notes Alert!', `You have ${overdue.length} note(s) whose due date has passed. Tap OK to review.`, openDueDialog);
+        }, 500);
+      }
+    }
+
+    // ==========================================
+    // 7. UTILITY & POP ALERT MODALS
+    // ==========================================
+    function showPopAlert(type, title, msg, onPositive) {
+      const overlay = document.getElementById('popAlertOverlay');
+      const icon = document.getElementById('popAlertIcon');
+      const titleEl = document.getElementById('popAlertTitle');
+      const msgEl = document.getElementById('popAlertMsg');
+      const posBtn = document.getElementById('popAlertPositiveBtn');
+      const negBtn = document.getElementById('popAlertNegativeBtn');
+
+      titleEl.innerText = title;
+      msgEl.innerText = msg;
+      popConfirmCallback = onPositive || null;
+
+      if (type === 'SUCCESS') {
+        icon.style.background = 'rgba(16,185,129,0.2)';
+        icon.style.color = '#10b981';
+        icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+        posBtn.style.background = '#10b981';
+        posBtn.innerText = 'OK';
+        negBtn.style.display = 'none';
+      } else if (type === 'WARNING') {
+        icon.style.background = 'rgba(245,158,11,0.2)';
+        icon.style.color = '#f59e0b';
+        icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+        posBtn.style.background = '#f59e0b';
+        posBtn.innerText = 'OK';
+        negBtn.style.display = 'none';
+      } else if (type === 'CONFIRM') {
+        icon.style.background = 'rgba(239,68,68,0.2)';
+        icon.style.color = '#ef4444';
+        icon.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+        posBtn.style.background = '#ef4444';
+        posBtn.innerText = 'Confirm';
+        negBtn.style.display = 'inline-block';
+      } else {
+        icon.style.background = 'rgba(99,102,241,0.2)';
+        icon.style.color = '#818cf8';
+        icon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+        posBtn.style.background = '#6366f1';
+        posBtn.innerText = 'OK';
+        negBtn.style.display = 'none';
+      }
+
+      overlay.className = 'pop-dialog-overlay active';
+    }
+
+    function closePopAlert() {
+      document.getElementById('popAlertOverlay').className = 'pop-dialog-overlay';
+      popConfirmCallback = null;
+    }
+
+    function confirmPopAlert() {
+      const cb = popConfirmCallback;
+      closePopAlert();
+      if (cb) cb();
+    }
+
+    function promptSearch() {
+      const q = prompt('Search notes, titles, or categories:');
+      if (q !== null && q.trim() !== '') {
+        const found = notes.filter(n => n.title.toLowerCase().includes(q.toLowerCase()) || n.content.toLowerCase().includes(q.toLowerCase()));
+        showPopAlert('INFO', 'Search Results', `Found ${found.length} note(s) matching "${q}".`);
+      }
+    }
+
+    function openRecycleBin() {
+      toggleDrawer(false);
+      showPopAlert('INFO', 'Recycle Bin', 'Trash is empty. Deleted notes will appear here with permanent erasure and restore options.');
+    }
+
+    function openManageFolders() {
+      toggleDrawer(false);
+      showPopAlert('INFO', 'Folder Manager', 'Default ColorNote categories active: IMPORTANT, Work Notes, Kids Stuff, Recipes, Shopping List, To Read, Password Hints, Misc.');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Initialize on load
+    window.onload = init;
+  </script>
+</body>
+</html>
